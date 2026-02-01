@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Travel Guide | AI-Powered Tourism Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-star-and-crescent fa-spin"></i>
+            </div>
+            <h2>Welcome to Pakistan Travel Guide</h2>
+            <p>Loading your personal tourism assistant...</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-star-and-crescent"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Pakistan <span class="ai-text">Travel Guide</span></h1>
+                        <p class="tagline">Your AI Companion for Exploring Pakistan</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i> Theme
+                    </button>
+                    <button class="btn-secondary" onclick="showQuickGuide()">
+                        <i class="fas fa-question-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-item">
+                    <i class="fas fa-mountain"></i>
+                    <span>100+ Mountains</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Local Cuisine</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-landmark"></i>
+                    <span>Rich Heritage</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-hotel"></i>
+                    <span>5 Provinces</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-map"></i> Pakistan Travel Tools</h3>
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="sidebar-section">
+                    <div class="section-header" onclick="toggleSection('quick-actions')">
+                        <h4><i class="fas fa-bolt"></i> Quick Access</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content active" id="quick-actions">
+                        <div class="action-grid">
+                            <button class="action-btn" onclick="askAbout('Northern Areas tourism')">
+                                <i class="fas fa-mountain"></i>
+                                <span>Northern Areas</span>
+                            </button>
+                            <button class="action-btn" onclick="askAbout('Lahore historical sites')">
+                                <i class="fas fa-landmark"></i>
+                                <span>Historical Sites</span>
+                            </button>
+                            <button class="action-btn" onclick="askAbout('best Pakistani food to try')">
+                                <i class="fas fa-utensils"></i>
+                                <span>Local Food</span>
+                            </button>
+                            <button class="action-btn" onclick="askAbout('budget travel in Pakistan')">
+                                <i class="fas fa-wallet"></i>
+                                <span>Budget Travel</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pakistan Travel Tips -->
+                <div class="sidebar-section">
+                    <div class="section-header" onclick="toggleSection('pakistan-tips')">
+                        <h4><i class="fas fa-star-and-crescent"></i> Pakistan Tips</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="pakistan-tips">
+                        <div class="tips-container">
+                            <div class="tips-categories">
+                                <div class="category-tabs">
+                                    <button class="category-tab active" onclick="showTipsCategory('pakistan-culture')">Culture</button>
+                                    <button class="category-tab" onclick="showTipsCategory('pakistan-safety')">Safety</button>
+                                    <button class="category-tab" onclick="showTipsCategory('pakistan-transport')">Transport</button>
+                                    <button class="category-tab" onclick="showTipsCategory('pakistan-food')">Food</button>
+                                </div>
+                                
+                                <div class="tips-list active" id="pakistan-culture-tips">
+                                    <!-- Will be loaded by JavaScript -->
+                                </div>
+                                
+                                <div class="tips-list" id="pakistan-safety-tips">
+                                    <!-- Will be loaded by JavaScript -->
+                                </div>
+                                
+                                <div class="tips-list" id="pakistan-transport-tips">
+                                    <!-- Will be loaded by JavaScript -->
+                                </div>
+                                
+                                <div class="tips-list" id="pakistan-food-tips">
+                                    <!-- Will be loaded by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Popular Pakistan Destinations -->
+                <div class="sidebar-section">
+                    <div class="section-header" onclick="toggleSection('pakistan-destinations')">
+                        <h4><i class="fas fa-map-marker-alt"></i> Top Destinations</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="pakistan-destinations">
+                        <div class="destination-cards" id="pakistanDestinations">
+                            <!-- Will be loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Questions -->
+                <div class="sidebar-section">
+                    <div class="section-header" onclick="toggleSection('questions')">
+                        <h4><i class="fas fa-comment-dots"></i> Ask About Pakistan</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="questions">
+                        <div class="quick-questions">
+                            <button class="question-btn" onclick="askAbout('best time to visit Hunza Valley')">
+                                <i class="fas fa-calendar-alt"></i> Hunza Valley season?
+                            </button>
+                            <button class="question-btn" onclick="askAbout('Pakistan visa requirements')">
+                                <i class="fas fa-passport"></i> Visa requirements?
+                            </button>
+                            <button class="question-btn" onclick="askAbout('traditional Pakistani clothing')">
+                                <i class="fas fa-tshirt"></i> Traditional dress?
+                            </button>
+                            <button class="question-btn" onclick="askAbout('cost of 10-day Pakistan trip')">
+                                <i class="fas fa-calculator"></i> 10-day budget?
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <section class="chat-area">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-bot-info">
+                        <div class="bot-avatar animated">
+                            <i class="fas fa-star-and-crescent"></i>
+                        </div>
+                        <div class="bot-details">
+                            <h2>Pakistan Travel Guide AI</h2>
+                            <div class="bot-status">
+                                <span class="status-indicator"></span>
+                                <span class="status-text">Online • Let's explore Pakistan!</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-controls">
+                        <button class="control-btn" onclick="clearChat()" title="Clear Chat">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                        <button class="control-btn" onclick="loadPakistanTips()" title="Pakistan Tips">
+                            <i class="fas fa-star-and-crescent"></i>
+                        </button>
+                        <button class="control-btn" onclick="downloadChat()" title="Save Chat">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome Message -->
+                    <div class="message bot-message animate__animated animate__fadeIn">
+                        <div class="message-avatar">
+                            <i class="fas fa-star-and-crescent"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="sender-name">Pakistan Travel Guide AI</span>
+                                <span class="message-time">Just now</span>
+                            </div>
+                            <div class="message-text">
+                                <h3>Welcome to Pakistan Travel Guide! 🏔️</h3>
+                                <p>AOA! I'm your AI assistant for exploring the beautiful Islamic Republic of Pakistan. I can help you with:</p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="input-tools">
+                        <button class="tool-btn" onclick="showExampleQuestions()" title="Example Questions">
+                            <i class="fas fa-lightbulb"></i>
+                        </button>
+                        <button class="tool-btn" onclick="attachFile()" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="tool-btn" onclick="voiceInput()" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Ask about Pakistan destinations, culture, food, or travel planning..." 
+                            rows="1"
+                            onkeydown="handleKeyPress(event)"
+                            oninput="autoResizeTextarea()"></textarea>
+                        
+                        <button class="send-btn" onclick="sendMessage()" id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                            <span class="btn-text">Send</span>
+                        </button>
+                    </div>
+                    
+                    <div class="input-hints">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Press <kbd>Enter</kbd> to send • <kbd>Shift</kbd> + <kbd>Enter</kbd> for new line</span>
+                    </div>
+                </div>
+
+                <!-- Quick Suggestions -->
+ 
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-powered-by">
+                <div class="powered-by-content">
+                    <h4><i class="fas fa-star-and-crescent"></i> Pakistan Tourism Guide</h4>
+                    <p>Explore the Land of Pure • Rich Heritage • Breathtaking Landscapes</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Pakistan Travel Guide AI. Developed by Ali Hassan.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Quick Guide Modal -->
+    <div id="quickGuideModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-book-open"></i> Pakistan Travel Guide</h3>
+                <button class="modal-close" onclick="closeModal('quickGuideModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="guide-section">
+                    <h4><i class="fas fa-comment-alt"></i> How to Use This Guide</h4>
+                    <p>Ask specific questions about Pakistan for best results:</p>
+                    <ul>
+                        <li>"Plan a 7-day Northern Pakistan itinerary"</li>
+                        <li>"Best food to try in Lahore"</li>
+                        <li>"Visiting Pakistan during Ramadan"</li>
+                        <li>"Budget for 2 weeks in Pakistan"</li>
+                    </ul>
+                </div>
+                <div class="guide-section">
+                    <h4><i class="fas fa-magic"></i> Quick Tools</h4>
+                    <p>Use sidebar buttons for instant suggestions on Pakistani destinations, culture, and travel tips.</p>
+                </div>
+                <div class="guide-section">
+                    <h4><i class="fas fa-download"></i> Save Your Plans</h4>
+                    <p>Download your Pakistan travel itinerary using the save button.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example Questions Modal -->
+    <div id="exampleQuestionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Pakistan Travel Questions</h3>
+                <button class="modal-close" onclick="closeModal('exampleQuestionsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="questions-grid">
+                    <div class="question-category">
+                        <h5><i class="fas fa-map-marked-alt"></i> Destination Planning</h5>
+                        <button class="example-question" onclick="askAbout('Hunza Valley itinerary 5 days')">5 days in Hunza</button>
+                        <button class="example-question" onclick="askAbout('Lahore historical sites tour')">Lahore historical tour</button>
+                        <button class="example-question" onclick="askAbout('Swat Valley travel guide')">Swat Valley guide</button>
+                    </div>
+                    <div class="question-category">
+                        <h5><i class="fas fa-money-check-alt"></i> Budget & Costs</h5>
+                        <button class="example-question" onclick="askAbout('daily expenses in Pakistan')">Daily costs in Pakistan</button>
+                        <button class="example-question" onclick="askAbout('budget hotels in Islamabad')">Islamabad budget hotels</button>
+                        <button class="example-question" onclick="askAbout('Northern Areas tour package prices')">Northern tour packages</button>
+                    </div>
+                    <div class="question-category">
+                        <h5><i class="fas fa-suitcase-rolling"></i> Practical Pakistan Tips</h5>
+                        <button class="example-question" onclick="askAbout('what to wear in Pakistan')">What to wear</button>
+                        <button class="example-question" onclick="askAbout('Pakistan SIM card for tourists')">Local SIM card</button>
+                        <button class="example-question" onclick="askAbout('traveling in Pakistan during Ramadan')">Ramadan travel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat History Sidebar -->
+    <div id="chatHistorySidebar" class="history-sidebar">
+        <div class="history-header">
+            <h3><i class="fas fa-history"></i> Chat History</h3>
+            <button class="history-close" onclick="toggleChatHistory()">&times;</button>
+        </div>
+        <div class="history-content" id="historyContent">
+            <!-- History will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
